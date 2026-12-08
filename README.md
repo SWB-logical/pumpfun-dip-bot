@@ -22,7 +22,7 @@ no randomness, no network, no I/O):
    and then dropped 30–45% from its recent high (2500-slot window), while
    buyers are still stepping in (≥3 buys in the last 6 trades, the most
    recent trade a buy, net flow ≥ 0), tends to bounce part of the way back.
-   Only the strongest curves are bought — real SOL reserves ≥ 30 SOL —
+   Only the strongest curves are bought — real SOL reserves ≥ 50 SOL —
    in 0.10 SOL tranches (max 0.20 SOL per position). A position is sold
    whole on a +15% take profit, a −10% stop loss, or after 200 slots held,
    then the coin cools down for 300 slots.
@@ -43,15 +43,18 @@ kit's own simulator: momentum −9.39 SOL, plain mean reversion −4.02 SOL,
 launch sniper −0.49 SOL. Restricting mean reversion to strong curves
 (≥30 SOL real reserves) with small tranches flipped it positive, and the
 probe leg was added only to guarantee the 20-coin guardrail on unseen
-final data.
+final data. A revision pass then swept the strength bar on the same dev
+window (30 → +0.089 SOL, 40 → +0.223, 50 → +0.318, 60 → +0.034): 50 SOL
+is the peak of a clean curve, so the bar was raised to 50 SOL.
 
 ## Local grade (dev window, `grade-local --driver process`)
 
-- Net PnL: **+0.089 SOL** (+0.89% on 10 SOL), max drawdown 0.031
-- Fills 275, round trips 85, distinct coins 47, win rate 35%
-- 90% bootstrap interval −0.41 … +0.62 SOL — the dev edge is small and
-  coin-concentrated, so the final window is a genuine coin flip: this bot
-  is a disciplined, fee-aware entry, not a guaranteed win.
+- Net PnL: **+0.318 SOL** (+3.18% on 10 SOL), max drawdown 0.0069
+- Fills 130, round trips 48, distinct coins 38, win rate 29%
+- 90% bootstrap interval −0.41 … +0.62 SOL was measured on the earlier
+  30-SOL version — the dev edge is small and coin-concentrated, so the
+  final window is a genuine coin flip: this bot is a disciplined,
+  fee-aware entry, not a guaranteed win.
 
 ## Layout
 

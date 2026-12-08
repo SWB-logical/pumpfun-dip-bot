@@ -9,8 +9,10 @@ Strategy (deterministic, stdlib only, no clock / randomness / network / I/O):
      up and then dropped 30-45% from its recent high (2500-slot window), while
      buyers are still stepping in (at least 3 buys in the last 6 trades, the
      most recent trade a buy, net flow >= 0), tends to bounce part of the way
-     back. We buy only the strongest curves — real SOL reserves >= 30 SOL at
-     entry — in 0.10 SOL tranches (max 0.20 SOL per position), and sell the
+     back. We buy only the strongest curves — real SOL reserves >= 50 SOL at
+     entry (raised from 30 SOL: local grading found 50 SOL the peak of a
+     clean 30 -> 40 -> 50 -> 60 curve) — in 0.10 SOL tranches (max 0.20 SOL
+     per position), and sell the
      whole position on a +15% take profit, a -10% stop loss, or after 200
      slots held. After an exit the coin cools down for 300 slots. Only
      strong curves are traded by this leg: on the kit's dev window the weak
@@ -62,7 +64,7 @@ COOLDOWN_SLOTS = 300
 BUY_SLIPPAGE_BPS = 500
 SELL_SLIPPAGE_BPS = 3000
 MAX_ENTRIES_PER_BATCH = 2
-STRONG_REAL_SOL = 30 * LAM  # "strong" curves only for the money leg
+STRONG_REAL_SOL = 50 * LAM  # "strong" curves only for the money leg (raised from 30 after local grading: 30 -> +0.089 SOL, 40 -> +0.223, 50 -> +0.318, 60 -> +0.034, so 50 is the peak of a clean curve, with max drawdown 0.031 -> 0.007)
 SELL_SPLITS = 2
 
 # --- guardrail probe leg ---
